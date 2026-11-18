@@ -7,7 +7,7 @@ Contributions are welcome: bug reports, documentation fixes, translation improve
 ```bash
 npm install
 # needs a PostgreSQL; the schema is applied automatically on start
-DATABASE_URL=postgres://user:pass@localhost:5432/vushf ADMIN_PASSWORD=secret SESSION_SECRET=x node src/server.js
+DATABASE_URL=postgres://user:pass@localhost:5432/vushf SETUP_PASSWORD=a-real-secret SESSION_SECRET=x node src/server.js
 ```
 
 Or use Docker Compose ([Quick Start](Quick-Start)). `npm run seed-demo` fills an empty database with a fictional event.
@@ -19,10 +19,10 @@ npm run test:unit        # currency, SMS and webhook-safety unit tests, no datab
 npm run check-locales    # validates the translation files in src/locales/
 
 # end-to-end against a running instance (creates TEST* bookings; use a throwaway database)
-BASE_URL=http://localhost:3000 ADMIN_PASSWORD=secret SETUP_PASSWORD=other node tests/smoke.js
+BASE_URL=http://localhost:3000 SETUP_PASSWORD=a-real-secret node tests/smoke.js   # fresh database
 
 # API and webhooks (the SERVER needs API_WEBHOOK_ALLOW_PRIVATE=1 so it may call the test receiver)
-BASE_URL=http://localhost:3000 ADMIN_PASSWORD=secret SETUP_PASSWORD=other node tests/api.js
+BASE_URL=http://localhost:3000 SETUP_PASSWORD=a-real-secret node tests/api.js
 ```
 
 Both end-to-end scripts also test the event shutdown when `SMOKE_ALLOW_SHUTDOWN=1` is set. **That erases all data**, so use it only on a throwaway database. The hosting platform has its own test: `cd platform && npm test` (needs a Postgres, or `embedded-postgres`).

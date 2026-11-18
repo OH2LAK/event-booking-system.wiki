@@ -18,7 +18,7 @@ The system collects personal data of event participants, so the organizer is the
 1. Fill in the privacy fields in Event setup: controller, contact email, last day of the event, retention days.
 2. Read the generated notice at `/privacy` and make it true: who else receives data (hotel, caterer), where the server and email provider are.
 3. Sign data processing agreements with hosting and email providers if needed.
-4. Use HTTPS and strong passwords; limit who has the admin password.
+4. Use HTTPS. Admin accounts need a password and a second factor; give the booking admin role to staff and the setup role to one or two people, and delete accounts when someone leaves.
 5. Delete **backups, exported CSV files and print-outs** yourself; the app cannot reach them.
 6. Keep a record of processing and be ready to report a breach within 72 hours if your country requires it.
 7. Do not reuse the data for something else, such as marketing another event, without a new legal basis.

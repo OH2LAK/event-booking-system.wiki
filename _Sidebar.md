@@ -7,6 +7,7 @@
 
 **For organizers**
 * [First Event Setup](First-Event-Setup)
+* [Admin Accounts and 2FA](Admin-Accounts-and-2FA)
 * [Event Structure and Rooms](Event-Structure-and-Rooms)
 * [Pricing, Extras and Payments](Pricing-Extras-and-Payments)
 * [Managing Bookings](Managing-Bookings)

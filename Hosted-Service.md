@@ -8,8 +8,8 @@ Organizing an event and just need the booking system? Finskas Networks Oy and OH
 2. Fill in the address you want (`my-event` gives `my-event.hamradio-events.com`), event name, short name, organizer, your name and email, the event end date and the **event type** (overnight event or one-day event). An own domain is optional, see below.
 3. We review the request and reply with the price. Hosting is priced per event, quoted when the request is approved.
 4. You get a payment link (Stripe Checkout). After payment the instance is created automatically. (If the price is 0 the payment step is skipped.)
-5. You receive an email with the address of your event and the generated **setup** and **admin** passwords. Keep it safe and change the passwords if you share them widely.
-6. Log in at `https://<your-event>.hamradio-events.com/?setup=1` and continue with [First Event Setup](First-Event-Setup).
+5. You receive an email with the address of your event and a one-time **first-time setup code**.
+6. Open `https://<your-event>.hamradio-events.com/?setup=1`, enter the code and create your account with the email address of your order. You then set up two-factor authentication (required) and invite your team; see [Admin Accounts and 2FA](Admin-Accounts-and-2FA). Continue with [First Event Setup](First-Event-Setup).
 
 ## What you get
 

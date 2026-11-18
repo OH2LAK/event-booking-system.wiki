@@ -5,8 +5,10 @@
 | Symptom | Likely cause and fix |
 | --- | --- |
 | Visitors see "Booking is not open yet" | The event details have not been saved yet. Log in to `/?setup=1` and save the **Event setup** card. |
-| "Not logged in" or the panel stops loading | The session expired (12 hours) or `SESSION_SECRET` changed. Log in again. |
-| Logins stop working for a while | After 10 wrong attempts from one address logins are blocked for 15 minutes. |
+| "Not logged in" or the panel stops loading | The session expired (12 hours). Sign in again. |
+| Logins stop working for a while | 5 wrong passwords lock the account for 15 minutes; 10 failed attempts from one address block that address for 15 minutes. |
+| The authenticator code is always wrong | Check that the phone's clock is set automatically. A code works only once. Use a recovery code, or ask a setup user for *Reset 2FA* ([Admin Accounts and 2FA](Admin-Accounts-and-2FA)). |
+| Nobody can sign in any more | Run `docker compose exec app node scripts/admin-user.js list`, then `reset-2fa`, `unlock` or `invite <email> setup` for the account. |
 | A red banner says defaults are in use | A `change-me-...` value is still in `.env`. Change it and restart the app ([Self-Hosting](Self-Hosting)). |
 | Guests do not get emails | `SMTP_HOST` is empty or wrong. With SMTP disabled the app only writes the emails to its log. Failures are recorded in the event log as `email_failed`; the booking is saved either way. Check the spam folder. |
 | Registration closed earlier or later than expected | Check the closing date and the `TZ` setting. Registration closes at 23:59 on that date in the server's time zone. |
@@ -44,9 +46,9 @@ Logs: `docker compose logs -f app` for the application (Docker), or the terminal
 
 **Which languages are supported?** Twenty, see [Languages](Languages). Russian and Belarusian are deliberately not supported.
 
-**Who sees the personal data?** Everyone with the admin or setup password, and the API keys you create with the `bookings:read` or `bookings:write` permissions. Guests see only the opt-in "Who's coming?" list (callsign and first name).
+**Who sees the personal data?** Everyone with an admin or setup account, and the API keys you create with the `bookings:read` or `bookings:write` permissions. Guests see only the opt-in "Who's coming?" list (callsign and first name).
 
-**How do I give a helper access without letting them break the event?** Give them `ADMIN_PASSWORD` only. It cannot change the event setup, prices or the API.
+**How do I give a helper access without letting them break the event?** Invite them with the **Booking admin** role (*Admin users* card on the setup page). That role cannot change the event setup, prices or the API.
 
 **How do I let someone register after the deadline?** Give them the bypass link from the registration settings, or move the closing date.
 

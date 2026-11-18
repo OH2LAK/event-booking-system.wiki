@@ -1,6 +1,6 @@
 # First Event Setup
 
-Everything that identifies your event is edited in the browser on the **setup page**: `<your site>/?setup=1`, password `SETUP_PASSWORD` (hosted events: the setup password from the welcome email). The session lasts 12 hours; after 10 wrong attempts from one address logins are blocked for 15 minutes.
+Everything that identifies your event is edited in the browser on the **setup page**: `<your site>/?setup=1`, where you create your account with the first-time setup code (`SETUP_PASSWORD`; hosted events: the code from the welcome email) and set up two-factor authentication. See [Admin Accounts and 2FA](Admin-Accounts-and-2FA). Sessions last 12 hours.
 
 On a fresh install the **Event setup** card at the top opens by itself. Until you save it, visitors only see a "booking is not open yet" page.
 
@@ -26,7 +26,7 @@ On a fresh install the **Event setup** card at the top opens by itself. Until yo
 | Setup | `/?setup=1` | Everything: event details, prices, room types, translations, API keys, event shutdown. Also opens the booking admin. |
 | Admin | `/?admin=1` | Day-to-day work: registration settings, the bookings table, edits, report and check-in. **Cannot** change the event setup, so it is safe to give to the whole team. |
 
-In single-password mode (no `SETUP_PASSWORD` set) the admin password opens both.
+Both areas need an account with a second factor; invite your team from the **Admin users** card on the setup page.
 
 ## What guests see
 

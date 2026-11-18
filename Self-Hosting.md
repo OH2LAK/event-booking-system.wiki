@@ -11,7 +11,7 @@ cp .env.example .env     # then edit it, see below
 docker compose up --build -d
 ```
 
-Open `/?setup=1`, log in with `SETUP_PASSWORD` and follow [First Event Setup](First-Event-Setup). Until the event details are saved, visitors only see a "booking is not open yet" page.
+Open `/?setup=1`, enter the setup code (`SETUP_PASSWORD`, or the code printed by `docker compose logs app` when you kept the placeholder), create the first account, set up two-factor authentication and follow [First Event Setup](First-Event-Setup). See [Admin Accounts and 2FA](Admin-Accounts-and-2FA). Until the event details are saved, visitors only see a "booking is not open yet" page.
 
 ## Change the default passwords
 
@@ -19,9 +19,8 @@ Open `/?setup=1`, log in with `SETUP_PASSWORD` and follow [First Event Setup](Fi
 
 | Variable | What it protects |
 | --- | --- |
-| `ADMIN_PASSWORD` | Booking admin (`/?admin=1`) and the report and check-in tool. For everyone who handles bookings; it cannot change the event setup. |
-| `SETUP_PASSWORD` | Event setup (`/?setup=1`): event details, prices, room types, translations, API keys, event shutdown. Also works in the booking admin. |
-| `SESSION_SECRET` | Signs admin session cookies. Generate one with `openssl rand -hex 32`. |
+| `SETUP_PASSWORD` | The first-time setup code: lets you create the first Event setup account, nothing else. If empty or a `change-me` placeholder, a random code is printed in the log at startup. |
+| `SESSION_SECRET` | Key for encrypting authenticator-app secrets. Generate one with `openssl rand -hex 32`. Changing it later means resetting 2FA. |
 | `POSTGRES_PASSWORD` | Database password. |
 | `SMTP_PASS` | Mail server login. |
 
@@ -29,7 +28,7 @@ While any default is still in use the app prints a warning at startup and shows 
 
 PostgreSQL only reads `POSTGRES_PASSWORD` when the data volume is first created. If you change it later, either remove the volume (`docker compose down -v`, **this deletes the data**) or change it inside the database with `ALTER USER`.
 
-To change a password later: edit `.env` and run `docker compose up -d` so the container re-reads it. Admin sessions become invalid when `SESSION_SECRET` changes.
+To change a secret later: edit `.env` and run `docker compose up -d` so the container re-reads it. Admin passwords are changed in the admin page under *My account and security*; changing `SESSION_SECRET` makes registered authenticator apps unusable (reset 2FA afterwards).
 
 ## Make it reachable
 
@@ -75,7 +74,7 @@ You need Node.js 20 or newer and a PostgreSQL database.
 
 ```bash
 npm install
-DATABASE_URL=postgres://user:pass@localhost:5432/vushf ADMIN_PASSWORD=secret SESSION_SECRET=x node src/server.js
+DATABASE_URL=postgres://user:pass@localhost:5432/vushf SETUP_PASSWORD=a-real-secret SESSION_SECRET=x node src/server.js
 ```
 
 The schema is applied automatically on start.

@@ -1,6 +1,6 @@
 # Managing Bookings
 
-Day-to-day work happens in the **booking admin**: `<your site>/?admin=1`, password `ADMIN_PASSWORD`. The panel does not refresh itself; use **Refresh** to see bookings made by others.
+Day-to-day work happens in the **booking admin**: `<your site>/?admin=1`, sign in with your admin account and its second factor ([Admin Accounts and 2FA](Admin-Accounts-and-2FA)). The panel does not refresh itself; use **Refresh** to see bookings made by others.
 
 ## Dashboard
 

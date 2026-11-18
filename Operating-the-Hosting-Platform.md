@@ -12,7 +12,7 @@ The platform lives in the `platform/` folder of the repository; the server infra
 2. You get an email and review the order in the **operator page** (`/operator`): **Approve** (set the price) or **Reject**.
 3. Approve creates a Stripe Checkout Session and emails the payment link (a price of 0 skips payment).
 4. Stripe calls `/stripe/webhook` (signature verified, replays ignored) → the instance is provisioned: database and role, a one-shot `init-event` container that pre-fills the event, and the app container with Traefik labels and resource limits.
-5. The organizer gets the address and the generated setup and admin passwords by email.
+5. The organizer gets the address and a one-time first-time setup code by email, creates their own account (the email address of the order) and sets up two-factor authentication.
 6. An hourly job warns before erasure, suspends the instance after the event, and erases the database and container `RETENTION_DAYS` (default 30) after the event end date.
 
 The event type (`overnight` or `day`) from the order form is passed to the new instance as `EVENT_MODE`, and the API is created **switched off** (`API_ENABLED: 'no'`).
@@ -66,7 +66,7 @@ Cloudflare lists 100 custom hostnames as included on the Free, Pro and Business 
 * The control plane runs on the host, not in a container, so the Docker socket is never exposed to it. Whoever controls it controls Docker: keep the operator password long and consider protecting `platform.` with Cloudflare Access.
 * Tenant containers run with `--cap-drop ALL`, `no-new-privileges`, a read-only root filesystem, memory/CPU/PID limits, and a database role that can only reach its own database (10 connections).
 * Traefik reads the Docker socket read-only; only the tunnel can reach it (bound to localhost).
-* Tenant passwords are random per instance and shown only in the email to the organizer.
+* The first-time setup code is random per instance and shown only in the email to the organizer; it only creates the first account.
 
 ## Data protection (checklist, not legal advice)
 

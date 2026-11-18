@@ -18,6 +18,7 @@ Node.js 22, Express and PostgreSQL, started with Docker Compose.
 | Set up my event after installing or ordering | [First Event Setup](First-Event-Setup) |
 | Handle bookings, payments and check-in | [Managing Bookings](Managing-Bookings), [Pricing, Extras and Payments](Pricing-Extras-and-Payments), [Check-in and Reports](Check-in-and-Reports) |
 | Connect another system (accounting, a web shop, a club register) | [API Overview](API-Overview), [API Reference](API-Reference), [API Examples](API-Examples), [Webhooks](Webhooks) |
+| Give my team access securely (accounts, 2FA) | [Admin Accounts and 2FA](Admin-Accounts-and-2FA) |
 | Understand the data protection side | [Data Protection](Data-Protection) |
 | Run the hosting service for other organizers | [Operating the Hosting Platform](Operating-the-Hosting-Platform) |
 | Fix a problem | [Troubleshooting and FAQ](Troubleshooting-and-FAQ) |

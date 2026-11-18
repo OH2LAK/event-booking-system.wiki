@@ -1,6 +1,6 @@
 # Check-in and Reports
 
-The report and check-in tool is at `<your site>/report` and uses the admin password. It is meant for the team at the venue and works on a laptop or tablet. Its labels are partly Finnish.
+The report and check-in tool is at `<your site>/report` and uses the same sign-in as the booking admin (your admin account and its second factor, see [Admin Accounts and 2FA](Admin-Accounts-and-2FA)). It is meant for the team at the venue and works on a laptop or tablet. Its labels are partly Finnish.
 
 | Button | Use |
 | --- | --- |

@@ -16,7 +16,7 @@ docker compose exec app npm run seed-demo
 
 Then open:
 
-| Address | What you see | Password (in `.env`) |
+| Address | What you see | Sign-in |
 | --- | --- | --- |
 | <http://localhost:3000> | What guests see | none |
 | <http://localhost:3000/?admin=1> | Booking admin | `ADMIN_PASSWORD` |
@@ -32,11 +32,11 @@ The data lives in the `pgdata` Docker volume. To start your own event instead of
 | Part | Address | For | Password |
 | --- | --- | --- | --- |
 | Guest pages | `/`, `/?public=1` (who is coming) | Participants | none |
-| Booking admin | `/?admin=1` | Everyone who handles bookings | `ADMIN_PASSWORD` |
-| Event setup | `/?setup=1` | The one or two people who configure the event | `SETUP_PASSWORD` |
-| Report and check-in | `/report` | The team at the venue | `ADMIN_PASSWORD` |
+| Booking admin | `/?admin=1` | Everyone who handles bookings | admin account + 2FA |
+| Event setup | `/?setup=1` | The one or two people who configure the event | setup account + 2FA |
+| Report and check-in | `/report` | The team at the venue | admin account + 2FA |
 
-The admin password cannot change the event setup, so it can be given to the whole registration team. The setup password also opens the booking admin. If `SETUP_PASSWORD` is not set, `ADMIN_PASSWORD` opens both (single-password mode).
+Every admin has a named account with a password and a required second factor. A booking admin account cannot change the event setup, so it can be given to the whole registration team. See [Admin Accounts and 2FA](Admin-Accounts-and-2FA).
 
 ## Before you put it on the internet
 
