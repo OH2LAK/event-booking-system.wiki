@@ -5,7 +5,7 @@ Organizing an event and just need the booking system? Finskas Networks Oy and OH
 ## How to order
 
 1. Open the order form at <https://hamradio-events.com> (section "We host it for you").
-2. Fill in the address you want (`my-event` gives `my-event.hamradio-events.com`), event name, short name, organizer, your name and email, the event end date and the **event type** (overnight event or one-day event). An own domain is optional, see below.
+2. Fill in the address you want (`my-event` gives `my-event.hamradio-events.com`), event name, short name, organizer, your name and email, the event end date and the **event type** (overnight event, one-day event, or hamfest / fair with vendor spaces; you can change the switches later, see [Event Profiles and Modules](Event-Profiles-and-Modules)). An own domain is optional, see below.
 3. We review the request and reply with the price. Hosting is priced per event, quoted when the request is approved.
 4. You get a payment link (Stripe Checkout). After payment the instance is created automatically. (If the price is 0 the payment step is skipped.)
 5. You receive an email with the address of your event and a one-time **first-time setup code**.
