@@ -7,7 +7,7 @@ On a fresh install the **Event setup** card at the top opens by itself. Until yo
 ## Checklist
 
 1. **Event setup card.** Fill in event name (full and short), organizer, venue, dates text, check-in and check-out texts, contact email, sender name, logos and accent color. Required: event name, short name and organizer. Logo and home URLs must start with `https://`; the accent color is a hex value. Press **Save event setup**. Changes apply immediately.
-2. **Event type.** *Overnight event* (rooms, tents, camper vans, extra nights) or *One-day event* (everyone registers as an attendee; see [Event Structure and Rooms](Event-Structure-and-Rooms)).
+2. **Event profile and modules.** Pick a profile (*Overnight event*, *One-day event*, *Hamfest / fair* or *Custom*) and adjust the switches for rooms, camping, day attendance and vendor spaces. See [Event Profiles and Modules](Event-Profiles-and-Modules) and, for flea markets, [Vendor Spaces](Vendor-Spaces).
 3. **Privacy and data retention** group: data controller (defaults to the organizer), privacy contact email, the **last day of the event**, retention days (default 30). These feed the privacy notice at `/privacy`. See [Data Protection](Data-Protection).
 4. **Currency and languages.** Choose the native currency (default EUR) and the enabled languages. See [Pricing, Extras and Payments](Pricing-Extras-and-Payments) and [Languages](Languages).
 5. **Event structure** card: the days of the event, optional extra nights, the meal package.

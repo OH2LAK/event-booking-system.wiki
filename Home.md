@@ -27,7 +27,9 @@ Node.js 22, Express and PostgreSQL, started with Docker Compose.
 ## What it can do
 
 * **Booking types:** rooms (any sizes you define), camper van spots, tent spots, organizer-assigned single beds, and day visitors who pick their days. Guests can join an existing room with its booking reference.
-* **Overnight or one-day events**, with optional **extras** (dinner, excursion, workshop) that have their own price, capacity and deadline.
+* **Event profiles and modules:** overnight events, one-day events, hamfests and hybrids, built from switches for rooms, camping, day attendance and vendor spaces ([Event Profiles and Modules](Event-Profiles-and-Modules)).
+* **Vendor spaces** for flea markets and fairs: tables, trunk sales and booths with price, day, times and details, vendor-only registration and entry-ticket names ([Vendor Spaces](Vendor-Spaces)).
+* **Optional extras** (dinner, excursion, workshop) that have their own price, capacity and deadline.
 * **Prices and payments:** prices per room type, meal package, meeting fee; one native currency with optional approximate display currencies; payment status per booking (unpaid, paid, waived).
 * **20 languages** for the booking pages and emails; texts are plain JSON files and event texts can be translated in the browser.
 * **Two roles:** the booking admin for the whole registration team and a separate setup role for the one or two people who configure the event.

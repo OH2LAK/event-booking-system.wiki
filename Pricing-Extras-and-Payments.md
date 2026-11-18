@@ -28,6 +28,8 @@ The **Extras** card lists optional things guests can add: a dinner, an excursion
 | Sign-up closes | Last day it can be chosen (empty = as long as registration is open) |
 | On | Untick to hide an extra without deleting it |
 
+Flea market tables, trunk sales and booths are not extras: they have their own card, see [Vendor Spaces](Vendor-Spaces).
+
 Guests tick what they want when they register and the price is added to the total. The name and unit price are copied into each booking, so later price changes do not alter existing bookings until you use *Recalculate prices*. Cancelled bookings free their capacity. The dashboard shows totals per extra, which is what you order for catering. In *Edit booking* the organizer can change the chosen extras; the price is recalculated and the capacity limit is not enforced for the organizer.
 
 ## Payment status and how guests pay

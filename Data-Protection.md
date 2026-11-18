@@ -42,4 +42,6 @@ On [hosted events](Hosted-Service) the platform also erases the database and con
 
 ## Integrations
 
+Vendors can list names of other people who need an entry ticket. These are personal data of third parties supplied by the booker; they are kept only with the booking, included in its data export and erased with it. See [Vendor Spaces](Vendor-Spaces).
+
 [Webhooks](Webhooks) with full booking data send personal data to addresses you enter; only use receivers you are allowed to give the data to. When a booking is erased, queued webhook messages about it are deleted and a `booking.erased` message with only the reference is sent, so other systems can delete their copy. API keys with `stats` see no personal data.

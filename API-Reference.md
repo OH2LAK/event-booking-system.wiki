@@ -169,7 +169,8 @@ curl -X POST $BASE/bookings \
 | `callsign` | yes | 3 to 20 characters: letters, digits, `/` and `-`. Converted to upper case. |
 | `name` | yes | At least 2 characters |
 | `email` | yes | A valid address |
-| `type` | yes | `room`, `camper`, `tent`, `singlebed`, `dayvisitor`. A one-day event only accepts `dayvisitor`. |
+| `type` | yes | `room`, `camper`, `tent`, `singlebed`, `dayvisitor`, `vendor`. Only the types of the switched-on event modules are accepted (see `modules` in `GET /event`). `vendor` needs at least one vendor space in `extras`; its `callsign` is optional. |
+| `tickets` | no | List of names that get an entry ticket besides the contact person (max 20); kept when the booking has a vendor space. Vendor spaces take a `note` in `extras`. |
 | `privacyAck` | yes | Must be `true`. States that the guest has accepted the privacy notice (`/privacy`); **the calling system is responsible for showing it**. |
 | `phone`, `country`, `dietary`, `shirtSize`, `freeText` | no | Text. Angle brackets are removed. |
 | `roomId` | for `room` | Room type id from `GET /availability` |
